@@ -1,0 +1,9 @@
+.godot/
+builds/
+.DS_Store
+.env
+.env.*
+*.env
+!.env.example
+.claude/worktrees/
+.claude/settings.local.json

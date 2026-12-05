@@ -1,0 +1,16 @@
+# Map of --diag-cpu lap (GameDiagCpu.lap("<name>")) → system → owner (ownership table in the example game's CLAUDE.md).
+# prefix<TAB>system<TAB>owner. The longest prefix wins. A lap without a row comes out as WARNING in `fps_budget.py mapa`.
+# Check this map with `fps_budget.py mapa` in your game: every lap must have a row (git grep 'GameDiagCpu.lap(' -- view).
+# Owners of laps in view/game.gd that measure code from another file: [assumed] until the call is read (the brief decides).
+core_	simulation	godot-engineer (logic) / incremental-designer (numbers)
+hr_	pile	godot-engineer
+tv_	transport	godot-engineer
+comp_view	helpers-view	godot-3d-animator
+hud	hud	pc-ui-designer
+labels	labels	pc-ui-designer
+player_aim	player	godot-engineer / game-feel-artisan
+build_mode_and_player	player	godot-engineer / game-feel-artisan
+zone_view	zone	godot-engineer
+events_and_rewards	events	godot-engineer
+final_end	ending	godot-engineer
+io_user	io	godot-engineer

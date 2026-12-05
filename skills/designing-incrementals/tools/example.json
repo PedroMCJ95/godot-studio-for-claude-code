@@ -1,0 +1,79 @@
+{
+  "base_income": 2.5,
+  "total_target": 250000,
+  "bands": {
+    "big_gap_max_s": 360,
+    "end_min_max": 90,
+    "wall_factor": 2.0
+  },
+  "nodes": [
+    {
+      "id": "tool1",
+      "cost": 60,
+      "ranks": 1,
+      "effect": {
+        "pace_mult": 1.55
+      },
+      "big": true
+    },
+    {
+      "id": "bag",
+      "cost": 50,
+      "cost_mult": 1.65,
+      "ranks": 6,
+      "effect": {
+        "pace_mult": 1.17
+      }
+    },
+    {
+      "id": "helper",
+      "cost": 750,
+      "cost_mult": 1.35,
+      "ranks": 5,
+      "effect": {
+        "pace_add": 7
+      },
+      "requires": [
+        "tool1"
+      ]
+    },
+    {
+      "id": "auto_unit",
+      "cost": 10000,
+      "ranks": 1,
+      "effect": {
+        "pace_mult": 1.55
+      },
+      "big": true,
+      "requires": [
+        [
+          "helper",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "stage2",
+      "cost": 37500,
+      "ranks": 1,
+      "effect": {
+        "pace_mult": 2.05
+      },
+      "requires": [
+        "auto_unit"
+      ]
+    },
+    {
+      "id": "late_unlock",
+      "cost": 112500,
+      "ranks": 1,
+      "effect": {
+        "pace_mult": 1.85
+      },
+      "big": true,
+      "requires": [
+        "stage2"
+      ]
+    }
+  ]
+}

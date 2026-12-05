@@ -1,0 +1,28 @@
+# FROZEN COPY of patterns.tsv for the watcher.py self-review (the watcher's judge). The lead does NOT edit it, and neither does the
+# --own route (outside ALLOWED_OWN): this way a self-proposal cannot change how its own capture rate is measured.
+# Only the main thread updates it, adding lines copied from patterns.tsv that were already installed by the normal route
+# (INSTALL.md §12), and the change goes in the changelog. Its sha (12) shows up on every "# watcher:" line of the board.
+real-home	real HOME|without (a )?temporary HOME|app_userdata|GUARD HOME|(project )?owner'?s settings\.cfg
+no-queue	without (the )?queue|no queue|lib_queue|in parallel with (an)?other|other Godot agent|load [0-9]+[,.][0-9]+.*(on|of|in) [0-9]+ cores|invalidated measurement|measurement invalidated|INVALID-MEASURE
+nonexistent-command	does not exist|doesn'?t exist|non-?existent command|No such file|command not found|invented path|non-?existent tool
+foreign-path	foreign path|outside (its|your|their) zone|owner (is|was) |touch(es|ed)? .* (owned by|of) (another|someone else|other) owner|path ownership
+no-capture	no screenshot|(black|flat) (screenshot|capture)|did(n'?t| not) (look at|check) the (screenshot|image)|sheet .* (does not|doesn'?t) show|not visible|can'?t see
+false-green	false green|SELF-?TEST: 0 fail|did not re-?run|rc 0 but|OK .* and FAIL|flaky|intermittent|does not prove
+stale-base	old base|stale base|merge-base|origin/master|old branch|stale branch|worktree .*base
+unmet-goal	goal not met|goal missed|goal_met=false|(outside|out of) (the )?(band|±)|does not reach the goal|p99 .* (versus|vs\.?) 
+unmeasured	not measured|unmeasured|without measuring|missing (points|measurements)|prohibits APPROVES? without measuring|window .* (insufficient|too short)
+false-assumption	assumption .* (is )?false|false (premise|assumption|hypothesis)|cause not established
+long-report	(long|lengthy) report|report (of )?(more|over) than|more than 10 lines|dumped (the )?(code|diff)
+general-purpose	general-purpose
+no-report	no report (delivered|handed back)|report lost|lost report|lost-report
+waste	waste|repeat(ed|ing) the same|wait loop|extra runs
+foreign-request	REQUEST(_| to )|request to the owner|asks? (the )?(engineer|modeler|animator|sound designer|designer)
+red-foreign-path	(tests?) (pin|pins|with a threshold|with a number) .*(old|v1)|old model'?s threshold|threshold of the old model|gate .*(red|FAIL) (because of|due to) (a )?(test|path) (of another|from another|owned by)
+classifier-denied	denied by the Claude Code auto mode classifier|denied by the classifier|built-in Claude Code safety check
+watcher-missed	the watcher (did not flag|missed|did not catch)|watcher-missed
+classifier-denied	Permission to use \w+\b[\s\S]{0,4000}? has been denied
+watcher-false-positive	watcher-false-positive|the watcher flagged .* (false|without (a )?reason)
+correction	\b(no|nothing) (is|works|helps|convinces)\b|that'?s not (right|it)|\b(is|this is|that is|it'?s) (wrong|broken)\b|again|(I )?(told|said) (you|it)|still (failing|the same|without)|not what I (asked|meant)|I did(n'?t| not) ask|for god'?s sake|never again|doesn'?t convince|badly done|you('ve| have)? broke(n)?
+animation-jump	animation|frames? (freez|skip|drop|stutter)|jump|flicker|blink
+relaunch-hung	(relaunch(ed|ing|es)?|re-?run(ning)?|launch(ing)? again|run(ning)? again|retry(ing)?|re-?execut(e|ing))\W+(the |again the )?(check|gate|measurement|selftest|self-test)\b.{0,80}(without (a )?(final )?(line|CHECK|GATE)|no (final )?(line|CHECK|GATE)|(did not|didn'?t|does not) (give|show|print|appear).{0,25}(CHECK|GATE)|hung|loop)
+disk	ENOSPC|No space left on device|disk (full|nearly full|almost full|recovered)|full disk|out of (disk )?space

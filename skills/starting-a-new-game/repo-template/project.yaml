@@ -1,0 +1,67 @@
+# __NAME__: the studio contract for this game. Every agent reads it on start (CLAUDE.md, “Autonomous mode”).
+# Method adapted from donchitos/claude-code-game-studios (MIT, Copyright (c) 2026 Donchitos): project state + stages with gates + autonomous mode with an “always ask” list.
+# ONLY the stage gate (skill starting-a-new-game, references/gate-<stage>.md) changes `stage`.
+name: __NAME__
+engine: Godot 4.7
+language: GDScript (tabs)
+platform:
+  store: steam
+  systems: [windows, mac]
+  steam_deck: true        # through Steam, no separate build
+  mobile: false           # Steam only, never mobile
+
+# Stages: concept, design, prototype, slice, production, polish, launch
+stage: concept
+
+# autonomous: the studio decides and keeps going; it only stops for the owner on the categories below.
+automation: autonomous
+
+always_ask:
+  money:
+    - paid assets or APIs (anything that costs new money)
+    - Steam fee (100 USD per app) and paid Steamworks accounts
+  security:
+    - credentials, tokens, signing keys or certificates (never written to the repo, the chat or memory)
+  irreversible:
+    - git push
+    - publishing on Steam (setting the build live on the public branch, the release button)
+    - deleting branches, repos or worktrees with unmerged work
+  new_product:
+    - choosing the concept of a new game
+    - killing or pivoting a prototype
+    - changing a design pillar (docs/DESIGN.md)
+
+# Everything else: the studio decides following what the owner already said, and writes it down in the log.
+decision_log:
+  canonical: docs/DECISIONS.md   # the game's decision log
+  copy: docs/DECISIONS.md        # same file by default; if you keep the canonical log elsewhere, this is the in-repo copy agents read
+
+# Heavy Godot agents at once (cores/2; with more than 6 on 8 cores the gates time out with rc 124).
+max_godot_agents: 4
+
+# Each gate prints a final line “GATE <level>: OK|FAIL”. Temporary HOME inside.
+gates:
+  quick: tools/gate.sh quick        # the agent, after every change (+ its own zone's checks)
+  medium: tools/gate.sh medium      # once per batch, on the integration branch (main thread)
+  closing: tools/gate.sh closing    # before master, before exporting or handing anything to the owner
+
+# Owner playtest per milestone: it notifies and does not block work; the milestone does not pass without it.
+owner_playtest:
+  per_milestone: true
+  minutes: 20-30
+  delivery: build + a 5-line script of what to look at
+  while_waiting: keep going with the next roadmap items on the integration branch
+
+# Studio state paths (written by the producer, except reports and evidence: each agent its own).
+state:
+  session: docs/SESSION.md      # append-only checkpoint; read first after a context compaction
+  log: docs/LOG.md              # report for the owner
+  status: docs/STATUS.md
+  roadmap: docs/ROADMAP.md      # rules over the backlog: Now / Next / Later; ≤ 15 open rows in “Now”
+  quality: docs/quality/        # quality bars and a 10-aspect bulletin per milestone
+  metrics: docs/metrics/        # spend and time measurements per wave (~/.claude/bin/studio-metrics.py)
+  backlog: docs/BACKLOG.md
+  archive: docs/archive/
+  reports: docs/reports/
+  evidence: docs/evidence/
+  zone_rules: .claude/rules/

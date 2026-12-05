@@ -1,0 +1,24 @@
+# Whitelist of the loop: agent<TAB>main skill (- if none)<TAB>skills shared with (neighboring agents, comma-separated)
+# Outside the list (the loop never touches them): studio-improvement-lead and continuous-studio-improvement.
+# The workflow carries a copy of this table (constant PIECES): if you change one, change the other (detect.py --lint checks it).
+game-producer	directing-the-game-studio	-
+creative-director	-	-
+incremental-designer	designing-incrementals	balance-analyst,incremental-mechanics-reviewer
+balance-analyst	-	-
+incremental-mechanics-reviewer	-	-
+godot-engineer	optimizing-godot-3d	technical-director
+godot-3d-animator	animating-godot-creatures	-
+game-feel-artisan	first-person-3d-game-feel	-
+pc-ui-designer	designing-pc-and-gamepad-ui	-
+game-sound-designer	-	-
+godot-playtest-qa	testing-godot-games	godot-engineer
+fun-reviewer	reviewing-game-fun	-
+steam-release-engineer	publishing-godot-games-on-steam	-
+technical-director	-	-
+game-prototyper	starting-a-new-game	game-producer
+streamer-judge	judging-like-incremental-streamers	-
+release-critic	critiquing-games-before-release	-
+game-concept-artist	-	-
+lowpoly-modeler	modeling-faceted-lowpoly	-
+game-brand-designer	designing-game-brands	-
+-	composing-steam-key-art	lowpoly-modeler,game-brand-designer

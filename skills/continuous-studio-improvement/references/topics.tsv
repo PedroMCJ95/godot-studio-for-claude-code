@@ -1,0 +1,14 @@
+# Topic of a complaint from the project owner → owner of that area: agent<TAB>regex (Python, case-insensitive).
+# Last resort of studio_board.attribute_text (after row, agent name and path): MEDIUM confidence, which
+# adds to the priority but never triggers a rollback. Comes from the ownership table in the repo's CLAUDE.md and from the
+# .claude/rules zones (performance and scene = engineer; player/effects = artisan; creatures = animator; ui and
+# texts = pc-ui-designer; audio = sound designer; numbers = incremental-designer; low poly art = modeler;
+# export = release). The FIRST matching line wins: most specific on top. A line is never deleted: it is commented out.
+godot-engineer	\bfps\b|frames? per second|performance|stutter|hitch|freezes?|(hangs?|freezes) up|crash|closes by itself|saved game|(broken|lost) save
+godot-3d-animator	(helpers?|creatures?|enemies|enemy)\b[^.]{0,40}\b(slides?|sliding|skat\w+|zig-?zag|stiff|rigid|sink\w*|float\w*|snap\w*|(turn\w*|spin\w*) (abrupt\w*|suddenly))
+game-feel-artisan	camera|game ?feel|\bfeel\b|hit ?stop|feeling of|vibration|rumble|flashes|flash(es)?|epilep
+pc-ui-designer	menu\b|button|\bpanel|scroll|\bHUD\b|tooltip|font|text (cut off|clipped|glued|illegible|unreadable)|grid|translation
+game-sound-designer	\bsounds?\b|music|\baudio\b|volume|\bnoise\b
+incremental-designer	\bprices?\b|\bcosts?\b|too (expensive|cheap|slow|fast)|\bpacing\b|\bpace\b|\bcurve\b|economy|upgrade tree|progression|prestige
+lowpoly-modeler	low ?poly|facet\w*|3d model|\bmesh\b|made of boxes
+steam-release-engineer	\bexport(ing|ed)?\b|\.app\b|installer|steam (page|listing)|\bdemo\b
