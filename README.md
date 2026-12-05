@@ -114,6 +114,10 @@ Eight third-party skills are mentioned as optional helpers and are NOT included:
 - Secrets are read from environment variables by reference and are never printed (`bin/img-gen.sh` masks its own output).
 - The improvement cycle only runs when you ask for it in that message, unless you record a standing permission with explicit caps (`INSTALL.md` §0).
 
+## Contributing
+
+Issues and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md). Security problems: see [`SECURITY.md`](SECURITY.md). Changes: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## License
 
 Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Part of the studio method is adapted from [claude-code-game-studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT); its notice is kept in `NOTICE`.
